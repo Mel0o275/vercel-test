@@ -1,32 +1,37 @@
-import path from 'path';
-import { config } from 'dotenv';
 
-const env = process.env.NODE_ENV || 'development';
-const envPath = env === "development" ? path.resolve('.env.development') : path.resolve('.env.production');
+import path from "path";
+import { config } from "dotenv";
 
-config({ path: envPath });
+if (!process.env.VERCEL) {
+    const env = process.env.NODE_ENV || "development";
 
-export const PORT = process.env.PORT
+    const envPath = env === "development"
+        ? path.resolve(".env.development")
+        : path.resolve(".env.production");
 
-export const MONGO_URI = process.env.MONGO_URI
+    config({ path: envPath });
+}
 
-export const DB_NAME = process.env.DB_NAME
+export const PORT = process.env.PORT || 3000;
 
-export const ADMIN_ACCESS_JWT_SECRET_KEY = process.env.ADMIN_ACCESS_JWT_SECRET_KEY
-export const ADMIN_REFRESH_JWT_SECRET_KEY = process.env.ADMIN_REFRESH_JWT_SECRET_KEY
+export const MONGO_URI = process.env.MONGO_URI;
+export const DB_NAME = process.env.DB_NAME;
 
-export const USER_ACCESS_JWT_SECRET_KEY = process.env.USER_ACCESS_JWT_SECRET_KEY
-export const USER_REFRESH_JWT_SECRET_KEY = process.env.USER_REFRESH_JWT_SECRET_KEY
+export const ADMIN_ACCESS_JWT_SECRET_KEY = process.env.ADMIN_ACCESS_JWT_SECRET_KEY;
+export const ADMIN_REFRESH_JWT_SECRET_KEY = process.env.ADMIN_REFRESH_JWT_SECRET_KEY;
 
-export const ACCESS_TOKEN_EXPIRE_TIME = process.env.ACCESS_TOKEN_EXPIRE_TIME
-export const REFRESH_TOKEN_EXPIRE_TIME = process.env.REFRESH_TOKEN_EXPIRE_TIME
+export const USER_ACCESS_JWT_SECRET_KEY = process.env.USER_ACCESS_JWT_SECRET_KEY;
+export const USER_REFRESH_JWT_SECRET_KEY = process.env.USER_REFRESH_JWT_SECRET_KEY;
 
-export const SALT_ROUNDS = Number(process.env.SALT_ROUNDS) 
-export const ENCRYPTION_ALGORITHM = process.env.ENCRYPTION_ALGORITHM
-export const ENCRYPTION_SECRET_KEY = process.env.ENCRYPTION_SECRET_KEY
+export const ACCESS_TOKEN_EXPIRE_TIME = process.env.ACCESS_TOKEN_EXPIRE_TIME;
+export const REFRESH_TOKEN_EXPIRE_TIME = process.env.REFRESH_TOKEN_EXPIRE_TIME;
 
-export const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID
+export const SALT_ROUNDS = Number(process.env.SALT_ROUNDS);
+export const ENCRYPTION_ALGORITHM = process.env.ENCRYPTION_ALGORITHM;
+export const ENCRYPTION_SECRET_KEY = process.env.ENCRYPTION_SECRET_KEY;
 
-export const CLOUD_NAME = process.env.CLOUD_NAME
-export const API_SECRET = process.env.API_SECRET
-export const API_KEY = process.env.API_KEY
+export const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
+
+export const CLOUD_NAME = process.env.CLOUD_NAME;
+export const API_SECRET = process.env.API_SECRET;
+export const API_KEY = process.env.API_KEY;
